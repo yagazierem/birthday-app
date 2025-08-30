@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Love Story</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(-45deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease-in-out infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: floatingHeart 6s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes floatingHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-area {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .love-letter {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #2c3e50;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 1.6em;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .reveal-button {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .reveal-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .music-note {
+            display: inline-block;
+            color: #3498db;
+            font-size: 1.5em;
+            animation: bounce 2s infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 3s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .music-controls {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #ff6b9d;
+        }
+
+        .upload-area {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts" id="heartsContainer"></div>
+        
+        <div class="content">
+            <h1>Happy Birthday Handsome! 🎉</h1>
+            
+            <div class="message-area">
+                <div class="love-letter">
+                    This weekend is all about celebrating the amazing person you are...<br>
+                    The one whose voice I look forward to hearing...<br>
+                    The one who cracks me up too much ...<br><br>
+                    <span class="hidden fade-in" id="revelation">
+                        You mean so much more to me than you know. 💕<br><br>
+                        These past months getting to know you have been incredible.<br>
+                        You're not just a friend - you're someone special, someone I'm falling for more each day.<br>
+                        I hope this new year brings us even closer together. ✨
+                    </span>
+                </div>
+                
+                <button class="reveal-button" id="revealBtn" onclick="revealMessage()">
+                    🎂 Click for your birthday surprise 🎂
+                </button>
+                
+                <div class="signature hidden" id="signature">
+                    Happy Birthday from,<br>
+                    <strong>Your favorite person and loyl 💖</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            return heart;
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            return sparkle;
+        }
+
+        function initializeAnimation() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    heartsContainer.appendChild(createHeart());
+                }, i * 1000);
+            }
+
+            // Create sparkles
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    heartsContainer.appendChild(createSparkle());
+                }, i * 200);
+            }
+
+            // Continuously add hearts
+            setInterval(() => {
+                if (heartsContainer.children.length < 15) {
+                    heartsContainer.appendChild(createHeart());
+                }
+            }, 2000);
+        }
+
+        function revealMessage() {
+            const revelation = document.getElementById('revelation');
+            const signature = document.getElementById('signature');
+            const button = document.getElementById('revealBtn');
+            
+            // Hide button
+            button.style.display = 'none';
+            
+            // Show revelation with animation
+            revelation.classList.remove('hidden');
+            
+            // Show signature after a delay
+            setTimeout(() => {
+                signature.classList.remove('hidden');
+                signature.classList.add('fade-in');
+            }, 2000);
+
+            // Add extra hearts for the big moment
+            const heartsContainer = document.getElementById('heartsContainer');
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    heartsContainer.appendChild(createHeart());
+                }, i * 100);
+            }
+        }
+
+        // Initialize when page loads
+        window.onload = initializeAnimation;
+    </script>
+</body>
+</html>
